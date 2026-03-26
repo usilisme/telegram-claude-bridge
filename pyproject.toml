@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-claude-bridge"
+version = "1.0.0"
+description = "Reusable bridge between Telegram and Claude Code CLI sessions"
+requires-python = ">=3.10"
+dependencies = [
+    "python-telegram-bot>=21.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+telegram-claude-bridge = "telegram_claude_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["telegram_claude_bridge*"]

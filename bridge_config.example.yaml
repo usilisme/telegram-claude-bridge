@@ -1,0 +1,33 @@
+# telegram-claude-bridge configuration
+# Copy to bridge_config.yaml and fill in your values.
+
+# Your Telegram bot token from @BotFather
+telegram_token: "YOUR_BOT_TOKEN_HERE"
+
+# Users allowed to interact with ANY session (by Telegram user_id).
+# Leave empty to allow everyone.
+global_allowed_users:
+  - 123456789
+
+# Fallback project dir when chat_id is not in sessions below.
+default_project_dir: "~/Projects/my-default-project"
+
+# Log level: DEBUG | INFO | WARNING | ERROR
+log_level: INFO
+
+# Map each Telegram chat_id to a project directory.
+# chat_id is the numeric Telegram chat or group ID.
+# Use a bot like @userinfobot or @RawDataBot to find your chat_id.
+sessions:
+  "111222333":                          # replace with your chat_id
+    project_dir: ~/Projects/equity-research
+    label: "Equity Research"
+    allowed_users: [123456789]          # per-session override (optional)
+    model: ""                           # empty = CLI default
+    system_prompt: ""                   # prepended to every message
+    max_turns: 20                       # auto-reset after N turns
+
+  "444555666":
+    project_dir: ~/Projects/another-project
+    label: "Another Project"
+    max_turns: 10
